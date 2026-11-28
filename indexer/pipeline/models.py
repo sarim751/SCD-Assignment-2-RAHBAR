@@ -21,6 +21,19 @@ class Document:
     doc_version: str         # e.g. "2026-06"; from corpus/sources.yaml
     superseded: bool         # True for an older version of a policy
     pages: list[Page] = field(default_factory=list)
+    document_id: str = ""
+    title: str = ""
+    page_count: int = 0
+    document_hash: str = ""
+    ingestion_timestamp: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.document_id:
+            self.document_id = self.source
+        if not self.title:
+            self.title = self.source
+        if self.page_count == 0 and self.pages:
+            self.page_count = len(self.pages)
 
 
 @dataclass
@@ -32,13 +45,40 @@ class Chunk:
     page: int
     doc_version: str
     superseded: bool
+    document_id: str = ""
+    title: str = ""
+    document_hash: str = ""
+    ingestion_timestamp: str = ""
+    page_count: int = 0
+    status: str = "active"
+
+    def __post_init__(self) -> None:
+        if not self.document_id:
+            self.document_id = self.source
+        if not self.title:
+            self.title = self.source
+        if self.superseded:
+            self.status = "superseded"
 
     def metadata(self) -> dict[str, str | int | bool]:
         """Chroma metadata values must be str, int, float or bool."""
-        return {
+        meta: dict[str, str | int | bool] = {
             "source": self.source,
             "section": self.section,
             "page": self.page,
             "doc_version": self.doc_version,
             "superseded": self.superseded,
         }
+        if self.document_hash or self.ingestion_timestamp or self.page_count > 0 or self.document_id != self.source:
+            meta.update(
+                {
+                    "document_id": self.document_id,
+                    "document_hash": self.document_hash,
+                    "document_version": self.doc_version,
+                    "ingestion_timestamp": self.ingestion_timestamp,
+                    "title": self.title,
+                    "page_count": self.page_count,
+                    "status": self.status,
+                }
+            )
+        return meta

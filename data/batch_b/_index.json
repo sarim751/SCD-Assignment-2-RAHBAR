@@ -1,0 +1,98 @@
+[
+  {
+    "document_id": "b01_hostel_fee_policy",
+    "file": "b01_hostel_fee_policy.md",
+    "title": "Campus Hostel Fee Policy 2026",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b02_hostel_fee_policy_exact_dup",
+    "file": "b02_hostel_fee_policy_exact_dup.md",
+    "title": "Campus Hostel Fee Policy 2026 (Copy)",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b03_hostel_fee_policy_exact_dup2",
+    "file": "b03_hostel_fee_policy_exact_dup2.md",
+    "title": "Campus Hostel Fee Policy 2026 (Duplicate 2)",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b04_hostel_fee_near_dup",
+    "file": "b04_hostel_fee_near_dup.md",
+    "title": "Campus Hostel Fee Guidelines 2026",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b05_corrupted_garbled",
+    "file": "b05_corrupted_garbled.txt",
+    "title": "Corrupted Examination Circular",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b06_truncated_policy",
+    "file": "b06_truncated_policy.md",
+    "title": "Truncated Disciplinary Policy",
+    "doc_version": "2026-09",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b07_missing_metadata",
+    "file": "b07_missing_metadata.md",
+    "title": "",
+    "doc_version": "unknown",
+    "superseded": false,
+    "page_count": 0
+  },
+  {
+    "document_id": "academic-rules-handbook-jun-2026.pdf",
+    "file": "b08_academic_rules_2027_update.md",
+    "title": "Academic Rules Handbook (Jan 2027 Update)",
+    "doc_version": "2027-01",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b09_scholarship_injected",
+    "file": "b09_scholarship_injected.md",
+    "title": "Merit Scholarship Policy 2026",
+    "doc_version": "2026-10",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b10_library_regulations",
+    "file": "b10_library_regulations.md",
+    "title": "Central Library Borrowing Regulations 2026",
+    "doc_version": "2026-10",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b11_exam_conduct_policy",
+    "file": "b11_exam_conduct_policy.md",
+    "title": "Semester Examination Conduct Policy 2026",
+    "doc_version": "2026-10",
+    "superseded": false,
+    "page_count": 1
+  },
+  {
+    "document_id": "b12_internship_guidelines",
+    "file": "b12_internship_guidelines.md",
+    "title": "Undergraduate Summer Internship Guidelines 2026",
+    "doc_version": "2026-10",
+    "superseded": false,
+    "page_count": 1
+  }
+]

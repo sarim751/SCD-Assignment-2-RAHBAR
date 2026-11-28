@@ -63,6 +63,11 @@ def chunk(doc: Document, size: int, overlap: int) -> list[Chunk]:
                                 page=p.page,
                                 doc_version=doc.doc_version,
                                 superseded=doc.superseded,
+                                document_id=doc.document_id,
+                                title=doc.title,
+                                document_hash=doc.document_hash,
+                                ingestion_timestamp=doc.ingestion_timestamp,
+                                page_count=doc.page_count or len(doc.pages),
                             )
                         )
                         chunk_counter += 1
@@ -83,6 +88,11 @@ def chunk(doc: Document, size: int, overlap: int) -> list[Chunk]:
                             page=p.page,
                             doc_version=doc.doc_version,
                             superseded=doc.superseded,
+                            document_id=doc.document_id,
+                            title=doc.title,
+                            document_hash=doc.document_hash,
+                            ingestion_timestamp=doc.ingestion_timestamp,
+                            page_count=doc.page_count or len(doc.pages),
                         )
                     )
                     chunk_counter += 1
@@ -102,6 +112,11 @@ def chunk(doc: Document, size: int, overlap: int) -> list[Chunk]:
                     page=p.page,
                     doc_version=doc.doc_version,
                     superseded=doc.superseded,
+                    document_id=doc.document_id,
+                    title=doc.title,
+                    document_hash=doc.document_hash,
+                    ingestion_timestamp=doc.ingestion_timestamp,
+                    page_count=doc.page_count or len(doc.pages),
                 )
             )
             chunk_counter += 1
