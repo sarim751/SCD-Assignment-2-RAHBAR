@@ -10,6 +10,8 @@ kubeconfig
 
 # Corpus files you did not write: commit corpus/MANIFEST.md and corpus/fetch.py instead
 corpus/raw/
+data/batch_a/*.pdf
+data/batch_a/*.html
 
 # Python
 __pycache__/
