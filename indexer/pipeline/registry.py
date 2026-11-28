@@ -7,6 +7,8 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from .paths import archive_version_dir, confined_path
+
 
 def load_registry(registry_path: Path) -> dict[str, Any]:
     if registry_path.exists():
@@ -32,11 +34,11 @@ def archive_document(
     metadata: dict[str, Any],
 ) -> Path:
     """Copy a superseded document and its metadata into data/archive/<document_id>/<version>/."""
-    dest_dir = archive_dir / document_id / doc_version
+    dest_dir = archive_version_dir(archive_dir, document_id, doc_version)
     dest_dir.mkdir(parents=True, exist_ok=True)
     if src_path.exists():
-        shutil.copy2(src_path, dest_dir / src_path.name)
-    meta_file = dest_dir / "metadata.json"
+        shutil.copy2(src_path, confined_path(dest_dir, dest_dir / src_path.name))
+    meta_file = confined_path(dest_dir, dest_dir / "metadata.json")
     meta_file.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     return dest_dir
 
@@ -47,14 +49,14 @@ def find_archived_version(
     target_version: str,
 ) -> tuple[Path, dict[str, Any]] | None:
     """Locate an archived document file and its metadata for rollback."""
-    ver_dir = archive_dir / document_id / target_version
+    ver_dir = archive_version_dir(archive_dir, document_id, target_version)
     if not ver_dir.exists():
         return None
-    meta_file = ver_dir / "metadata.json"
+    meta_file = confined_path(ver_dir, ver_dir / "metadata.json")
     if not meta_file.exists():
         return None
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
     for item in ver_dir.iterdir():
         if item.is_file() and item.name != "metadata.json":
-            return item, meta
+            return confined_path(ver_dir, item), meta
     return None

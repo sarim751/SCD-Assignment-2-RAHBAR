@@ -27,18 +27,16 @@ from typing import Any
 
 import httpx
 
+if __package__:
+    from .embeddings import cosine as _cosine
+    from .embeddings import embed_texts
+else:
+    from embeddings import cosine as _cosine
+    from embeddings import embed_texts
+
 ROOT = Path(__file__).resolve().parent.parent
 EVAL_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = EVAL_DIR / "results"
-
-
-def _cosine(v1: list[float], v2: list[float]) -> float:
-    if not v1 or not v2 or len(v1) != len(v2):
-        return 0.0
-    dot = sum(a * b for a, b in zip(v1, v2))
-    n1 = math.sqrt(sum(a * a for a in v1))
-    n2 = math.sqrt(sum(b * b for b in v2))
-    return dot / (n1 * n2) if n1 > 0 and n2 > 0 else 0.0
 
 
 def _percentile(vals: list[float], pct: float) -> float:
@@ -56,47 +54,15 @@ def _norm(text: str) -> str:
     return "".join(c for c in text.lower() if c.isalnum() or c.isspace()).strip()
 
 
-def _embed_texts(texts: list[str], ollama_url: str, embed_model: str) -> tuple[list[list[float]], float]:
-    """Embed texts via Ollama /api/embed (or deterministic fallback) and return (vectors, elapsed_sec)."""
-    import hashlib
-
-    def fallback(t: str, dim: int = 768) -> list[float]:
-        h = hashlib.sha256(t.encode("utf-8")).digest()
-        vals = [(b / 255.0) - 0.5 for b in h]
-        vec = (vals * math.ceil(dim / len(vals)))[:dim]
-        norm = math.sqrt(sum(x * x for x in vec)) or 1.0
-        return [x / norm for x in vec]
-
-    t0 = time.perf_counter()
-    url = f"{ollama_url.rstrip('/')}/api/embed"
-    vectors: list[list[float]] = []
-    batch_size = 16
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i : i + batch_size]
-        ok = False
-        try:
-            with httpx.Client(timeout=30.0) as client:
-                res = client.post(url, json={"model": embed_model, "input": batch})
-                if res.status_code == 200:
-                    embeds = res.json().get("embeddings") or []
-                    if len(embeds) == len(batch):
-                        vectors.extend(embeds)
-                        ok = True
-        except Exception:
-            pass
-        if not ok:
-            dim = 768 if "nomic" in embed_model else 384
-            vectors.extend(fallback(t, dim=dim) for t in batch)
-    return vectors, time.perf_counter() - t0
-
-
 def run_b1_embeddings(ollama_url: str, embed_model: str, pairs_path: Path) -> dict[str, Any]:
     data = json.loads(pairs_path.read_text(encoding="utf-8"))
     para_pairs = data["paraphrase_pairs"]
     unrel_pairs = data["unrelated_pairs"]
 
     all_texts = [t for pair in para_pairs for t in pair] + [t for pair in unrel_pairs for t in pair]
-    vecs, elapsed = _embed_texts(all_texts, ollama_url, embed_model)
+    started = time.perf_counter()
+    vecs = embed_texts(all_texts, ollama_url, embed_model)
+    elapsed = time.perf_counter() - started
 
     idx = 0
     para_scores = []
@@ -117,8 +83,8 @@ def run_b1_embeddings(ollama_url: str, embed_model: str, pairs_path: Path) -> di
 
     # Determinism check: embed same text twice
     sample_text = "Students must maintain at least 80% attendance in lectures and labs under clause 1.21."
-    v1, _ = _embed_texts([sample_text], ollama_url, embed_model)
-    v2, _ = _embed_texts([sample_text], ollama_url, embed_model)
+    v1 = embed_texts([sample_text], ollama_url, embed_model)
+    v2 = embed_texts([sample_text], ollama_url, embed_model)
     max_diff = max(abs(a - b) for a, b in zip(v1[0], v2[0])) if v1 and v2 else 0.0
 
     return {
@@ -453,6 +419,8 @@ def main() -> int:
     parser.add_argument("--out", default="", help="Optional explicit output path")
     parser.add_argument("--label", default="baseline", help="Label for this evaluation run (e.g. baseline, candidate, drift)")
     args = parser.parse_args()
+    if re.fullmatch(r"[A-Za-z0-9_-]+", args.label) is None:
+        parser.error("--label must contain only letters, numbers, underscores, or hyphens")
 
     golden_path = Path(args.golden)
     golden = [json.loads(line) for line in golden_path.read_text(encoding="utf-8").splitlines() if line.strip()]

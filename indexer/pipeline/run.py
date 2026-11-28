@@ -19,6 +19,7 @@ from typing import Any
 
 from .config import IndexerSettings, get_settings
 from .models import Chunk
+from .paths import confined_path
 
 
 def log(msg: str, **fields: object) -> None:
@@ -62,7 +63,7 @@ def discover_with_meta(corpus_dir: str) -> list[dict[str, Any]]:
         entries = json.loads(index.read_text(encoding="utf-8"))
         out: list[dict[str, Any]] = []
         for e in entries:
-            p = root / e["file"]
+            p = confined_path(root, root / e["file"])
             out.append(
                 {
                     "path": p,
@@ -83,6 +84,7 @@ def discover_with_meta(corpus_dir: str) -> list[dict[str, Any]]:
             continue
         if path.name.lower().startswith("readme") or path.name.startswith("_"):
             continue
+        path = confined_path(root, path)
         meta = _front_matter(path) if path.suffix.lower() in {".md", ".txt"} else {}
         found.append(
             {
@@ -224,7 +226,10 @@ def run_pipeline(settings: IndexerSettings, prune: bool = False) -> int:
             old_ver = str(existing.get("document_version", ""))
             if rel == "supersedes" and old_ver:
                 # Archive old version and mark its chunks superseded in Chroma
-                old_src = Path(existing.get("source_path", str(path)))
+                old_src = Path(existing.get("source_path", str(path))).resolve()
+                roots = (Path(settings.corpus_dir), Path(settings.data_dir), archive_dir)
+                if not any(old_src.is_relative_to(root.resolve()) for root in roots):
+                    raise ValueError("Previous source is outside the configured corpus, data, and archive directories")
                 archive_document(old_src, archive_dir, doc_id, old_ver, existing)
                 set_document_superseded(settings, doc_id, superseded=True, doc_version=old_ver)
                 log("archived superseded version", document_id=doc_id, old_version=old_ver, new_version=doc_version)

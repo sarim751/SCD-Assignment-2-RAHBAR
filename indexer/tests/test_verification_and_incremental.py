@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -12,7 +11,6 @@ from pipeline.verify import (
     check_quality,
     check_recency,
     check_uniqueness,
-    compute_file_hash,
 )
 
 

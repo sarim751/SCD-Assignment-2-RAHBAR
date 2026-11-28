@@ -320,11 +320,13 @@ def verify_document(
 
 def quarantine_file(src_path: Path, quarantine_dir: Path, record: VerificationRecord) -> Path:
     """Move/copy a failed document into the quarantine folder alongside its failure record."""
+    from .paths import confined_path
+
     quarantine_dir.mkdir(parents=True, exist_ok=True)
-    dest = quarantine_dir / src_path.name
-    if src_path.exists():
+    dest = confined_path(quarantine_dir, quarantine_dir / src_path.name)
+    if src_path.is_file():
         shutil.copy2(src_path, dest)
-    reason_file = quarantine_dir / f"{src_path.name}.verification.json"
+    reason_file = confined_path(quarantine_dir, quarantine_dir / f"{src_path.name}.verification.json")
     reason_file.write_text(json.dumps(record.to_dict(), indent=2), encoding="utf-8")
     return dest
 

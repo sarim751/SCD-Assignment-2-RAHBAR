@@ -12,8 +12,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -22,49 +22,15 @@ from typing import Any
 
 import httpx
 
+if __package__:
+    from .embeddings import cosine as _cosine
+    from .embeddings import embed_texts
+else:
+    from embeddings import cosine as _cosine
+    from embeddings import embed_texts
+
 EVAL_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = EVAL_DIR / "results"
-
-
-def _cosine(v1: list[float], v2: list[float]) -> float:
-    if not v1 or not v2 or len(v1) != len(v2):
-        return 0.0
-    dot = sum(a * b for a, b in zip(v1, v2))
-    n1 = math.sqrt(sum(a * a for a in v1))
-    n2 = math.sqrt(sum(b * b for b in v2))
-    return dot / (n1 * n2) if n1 > 0 and n2 > 0 else 0.0
-
-
-def _embed_texts(texts: list[str], ollama_url: str, embed_model: str) -> list[list[float]]:
-    import hashlib
-
-    def fallback(t: str, dim: int = 768) -> list[float]:
-        h = hashlib.sha256(t.encode("utf-8")).digest()
-        vals = [(b / 255.0) - 0.5 for b in h]
-        vec = (vals * math.ceil(dim / len(vals)))[:dim]
-        norm = math.sqrt(sum(x * x for x in vec)) or 1.0
-        return [x / norm for x in vec]
-
-    url = f"{ollama_url.rstrip('/')}/api/embed"
-    vectors: list[list[float]] = []
-    batch_size = 16
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i : i + batch_size]
-        ok = False
-        try:
-            with httpx.Client(timeout=30.0) as client:
-                res = client.post(url, json={"model": embed_model, "input": batch})
-                if res.status_code == 200:
-                    embeds = res.json().get("embeddings") or []
-                    if len(embeds) == len(batch):
-                        vectors.extend(embeds)
-                        ok = True
-        except Exception:
-            pass
-        if not ok:
-            dim = 768 if "nomic" in embed_model else 384
-            vectors.extend(fallback(t, dim=dim) for t in batch)
-    return vectors
 
 
 def _infer_topic(query: str, explicit_topic: str = "") -> str:
@@ -93,9 +59,11 @@ def main() -> int:
     parser.add_argument("--api", default="", help="Optional API URL to also send live queries through the RAG pipeline")
     parser.add_argument("--label", default="before", help="Label for saved result file (e.g. before, after)")
     args = parser.parse_args()
+    if re.fullmatch(r"[A-Za-z0-9_-]+", args.label) is None:
+        parser.error("--label must contain only letters, numbers, underscores, or hyphens")
 
-    golden = [json.loads(l) for l in Path(args.golden).read_text(encoding="utf-8").splitlines() if l.strip()]
-    queries = [json.loads(l) for l in Path(args.queries).read_text(encoding="utf-8").splitlines() if l.strip()]
+    golden = [json.loads(line) for line in Path(args.golden).read_text(encoding="utf-8").splitlines() if line.strip()]
+    queries = [json.loads(line) for line in Path(args.queries).read_text(encoding="utf-8").splitlines() if line.strip()]
 
     if args.api:
         with httpx.Client(timeout=60.0) as client:
@@ -107,7 +75,7 @@ def main() -> int:
 
     g_texts = [g["question"] for g in golden]
     q_texts = [q["query"] for q in queries]
-    all_vecs = _embed_texts(g_texts + q_texts, args.ollama_url, args.embed_model)
+    all_vecs = embed_texts(g_texts + q_texts, args.ollama_url, args.embed_model)
     g_vecs = all_vecs[: len(g_texts)]
     q_vecs = all_vecs[len(g_texts) :]
 
