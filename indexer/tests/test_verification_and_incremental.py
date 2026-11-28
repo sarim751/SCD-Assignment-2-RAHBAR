@@ -1,17 +1,32 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from pipeline.config import IndexerSettings
 from pipeline.models import Document, Page
-from pipeline.run import run_pipeline
+from pipeline.run import discover_with_meta, run_pipeline
 from pipeline.verify import (
     check_completeness,
     check_quality,
     check_recency,
     check_uniqueness,
 )
+
+
+def test_manifest_discovery_selects_existing_nested_documents(tmp_path: Path) -> None:
+    nested = tmp_path / "policies"
+    nested.mkdir()
+    document = nested / "policy.md"
+    document.write_text("Sample policy", encoding="utf-8")
+    (tmp_path / "_index.json").write_text(
+        json.dumps([{"file": "policies/missing.md"}, {"file": "policies/policy.md", "document_id": "policy"}]),
+        encoding="utf-8",
+    )
+
+    discovered = discover_with_meta(str(tmp_path))
+    assert [(entry["path"], entry["document_id"]) for entry in discovered] == [(document.resolve(), "policy")]
 
 
 def test_quality_check_detects_empty_and_garbled(tmp_path: Path) -> None:

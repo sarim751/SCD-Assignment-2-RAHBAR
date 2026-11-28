@@ -61,9 +61,15 @@ def discover_with_meta(corpus_dir: str) -> list[dict[str, Any]]:
     index = root / "_index.json"
     if index.exists():
         entries = json.loads(index.read_text(encoding="utf-8"))
+        corpus_files = {path.relative_to(root): path for path in root.rglob("*") if path.is_file()}
         out: list[dict[str, Any]] = []
         for e in entries:
-            p = confined_path(root, root / e["file"])
+            # Use the manifest to select an existing corpus entry, never to open a path.
+            candidate = corpus_files.get(Path(e["file"]))
+            if candidate is None:
+                log("missing file skipped", document_id=e.get("document_id") or e["file"])
+                continue
+            p = confined_path(root, candidate)
             out.append(
                 {
                     "path": p,
