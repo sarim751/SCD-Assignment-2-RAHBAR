@@ -124,3 +124,64 @@ curl -X POST http://localhost:8080/api/ask \
      -H "Content-Type: application/json" \
      -d '{"question": "What CGPA is required to avoid probation?"}'
 ```
+
+
+---
+
+## RAGOps Execution Commands (Assignment 03: Parts A–F)
+
+### Part A — Data Management, Verification, and Incremental Ingestion
+```bash
+# 0. Prepare Batch A from corpus/raw
+python scripts/prepare_batches.py
+
+# 1. Run Batch A ingestion with 4-stage verification
+CORPUS_DIR=data/batch_a DATA_DIR=data CHROMA_HOST=localhost CHROMA_PORT=8001 OLLAMA_URL=http://localhost:11434 python -m pipeline.run
+
+# 2. Re-run on unchanged Batch A (proves 0 chunks embedded)
+CORPUS_DIR=data/batch_a DATA_DIR=data CHROMA_HOST=localhost CHROMA_PORT=8001 OLLAMA_URL=http://localhost:11434 python -m pipeline.run
+
+# 3. Run Batch B (12 docs with planted duplicates, near-duplicates, corruption, truncation, missing metadata, newer version, injection)
+CORPUS_DIR=data/batch_b DATA_DIR=data CHROMA_HOST=localhost CHROMA_PORT=8001 OLLAMA_URL=http://localhost:11434 python -m pipeline.run
+
+# 4. Inspect chunk counts grouped by document_id / delete a document / rollback an archived version
+python -m pipeline.run --counts
+python -m pipeline.run --delete b10_library_regulations
+python -m pipeline.run --rollback academic-rules-handbook-jun-2026.pdf --to-version 2026-06
+```
+
+### Part B — Three-Level Offline Evaluation & Stochasticity
+```bash
+# Single command running B1 (Embeddings), B2 (Retrieval + typo noise), B3 (End-to-End), and B4 (Stochasticity)
+python eval/run_part_b.py --api http://localhost:8000 --ollama-url http://localhost:11434 --label baseline
+```
+
+### Part C — Change Experiment & Automated Release Gate
+```bash
+# Run candidate evaluation (CHUNK_SIZE=250 on rahbar_candidate)
+python eval/run_part_b.py --api http://localhost:8001 --ollama-url http://localhost:11434 --label candidate
+
+# Apply configurable release gate (exits 0 on PASS, 1 on FAIL)
+python eval/release_gate.py --baseline eval/results/latest_baseline.json --candidate eval/results/latest_candidate.json --config eval/gate_thresholds.yaml
+```
+
+### Part D — Observability, Trace Inspection & Monitoring
+```bash
+# Inspect and reconstruct exact prompt & context for a trace_id
+python scripts/trace_inspect.py --trace-id <TRACE_ID> --traces-file traces/traces.jsonl
+
+# Summarize monitoring metrics over a time window
+python scripts/trace_metrics.py --traces-file traces/traces.jsonl --window-minutes 60
+```
+
+### Part E — Query Coverage & Data Drift
+```bash
+# Check live query coverage before adding new golden questions (exits 1 if < 85%)
+python eval/check_coverage.py --golden eval/golden.jsonl --queries eval/datasets/live_queries.jsonl --sim-threshold 0.70 --min-coverage 85.0 --label before
+
+# Check coverage after adding additional golden questions
+python eval/check_coverage.py --golden eval/golden_expanded.jsonl --queries eval/datasets/live_queries.jsonl --sim-threshold 0.70 --min-coverage 85.0 --label after
+```
+
+### Part F — Kubernetes Deployment, Jobs, ConfigMap Gate & Rollback
+See [`k8s/README.md`](k8s/README.md) for fresh-cluster setup, image building, `kubectl apply -f k8s/eval-job.yaml`, ConfigMap threshold updates, `kubectl rollout status`, and `kubectl rollout undo`.

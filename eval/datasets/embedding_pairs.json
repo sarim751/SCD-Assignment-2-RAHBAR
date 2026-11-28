@@ -1,0 +1,126 @@
+{
+  "paraphrase_pairs": [
+    [
+      "What minimum CGPA is required to avoid academic warning?",
+      "What is the lowest cumulative GPA an undergraduate student needs to stay off academic probation?"
+    ],
+    [
+      "How is an incomplete grade resolved if the student misses the deadline?",
+      "What happens to an I grade when a student fails to finish coursework on time?"
+    ],
+    [
+      "What is the maximum semester course load without Dean approval?",
+      "How many credit hours can a student register in a regular semester without special permission from the Dean?"
+    ],
+    [
+      "What are the penalties for unauthorized use of Generative AI tools?",
+      "What disciplinary action is taken against students who use ChatGPT or AI without permission?"
+    ],
+    [
+      "What grade points correspond to a B+ letter grade?",
+      "How many GPA points are awarded for earning a B+ in a course?"
+    ],
+    [
+      "What percentage of tuition fee is refunded if a student drops in the first week?",
+      "How much tuition is returned when withdrawing during week one of the semester?"
+    ],
+    [
+      "How many hours of community service are needed before graduation?",
+      "What is the mandatory community service requirement for graduating students?"
+    ],
+    [
+      "What is the minimum passing grade for a prerequisite course?",
+      "Which grade must a student earn in a prerequisite subject to enroll in the follow-up course?"
+    ],
+    [
+      "What is the minimum attendance percentage required in each course?",
+      "How much class attendance must a student maintain to sit in the final exam?"
+    ],
+    [
+      "How many times can a student repeat a course to improve their grade?",
+      "What is the limit on repeating a previously taken course for grade improvement?"
+    ],
+    [
+      "How many books can an undergraduate borrow from the central library?",
+      "What is the library book borrowing quota for BS students?"
+    ],
+    [
+      "What is the late return fine for overdue library books?",
+      "How much penalty per day is charged when library books are returned past the due date?"
+    ],
+    [
+      "What items are prohibited inside the examination hall?",
+      "Which electronic devices are banned during semester exams?"
+    ],
+    [
+      "Within how many hours must a medical retake petition be submitted?",
+      "What is the deadline to apply for a missed final exam due to illness?"
+    ],
+    [
+      "How long is the mandatory summer internship for BS CS students?",
+      "What is the minimum duration of the required summer internship for computing undergraduates?"
+    ]
+  ],
+  "unrelated_pairs": [
+    [
+      "What minimum CGPA is required to avoid academic warning?",
+      "How many books can an undergraduate borrow from the central library?"
+    ],
+    [
+      "How is an incomplete grade resolved if the student misses the deadline?",
+      "What is the monthly mess charge for hostel residents?"
+    ],
+    [
+      "What is the maximum semester course load without Dean approval?",
+      "Which electronic devices are banned during semester exams?"
+    ],
+    [
+      "What are the penalties for unauthorized use of Generative AI tools?",
+      "What percentage of tuition fee is refunded if a student drops in the first week?"
+    ],
+    [
+      "What grade points correspond to a B+ letter grade?",
+      "What is the mandatory summer internship duration for BS students?"
+    ],
+    [
+      "How many hours of community service are needed before graduation?",
+      "What is the late return fine per day for overdue library books?"
+    ],
+    [
+      "What is the minimum attendance percentage required in each course?",
+      "How much refundable security deposit is collected at hostel allotment?"
+    ],
+    [
+      "How many times can a student repeat a course to improve their grade?",
+      "When must need-based financial aid recipients reapply each year?"
+    ],
+    [
+      "What is the minimum passing grade for a prerequisite course?",
+      "What is the curfew time on weekends for campus hostel residents?"
+    ],
+    [
+      "What items are prohibited inside the examination hall?",
+      "What SGPA is required to qualify for a merit scholarship?"
+    ],
+    [
+      "Within how many hours must a medical retake petition be submitted?",
+      "How many credit hours are required before starting a summer internship?"
+    ],
+    [
+      "How many books can an undergraduate borrow from the central library?",
+      "What happens to an incomplete grade after one semester?"
+    ],
+    [
+      "What is the monthly mess charge for hostel residents?",
+      "Which grade points are awarded for a letter grade of B+?"
+    ],
+    [
+      "What SGPA is required to qualify for a merit scholarship?",
+      "What is the minimum attendance requirement under clause 1.21?"
+    ],
+    [
+      "What is the curfew time on weekends for campus hostel residents?",
+      "How is plagiarism handled by the disciplinary committee?"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+# Configurable Release Gate Thresholds (Part C2 & F2)
+# Mounted as a ConfigMap in Kubernetes so threshold changes take effect without rebuilding images.
+max_recall5_drop: 0.02
+min_faithfulness: 0.70
+max_p95_latency_ms: 15000.0
+max_abstention_drop: 0.0
+min_citation_validity: 0.90

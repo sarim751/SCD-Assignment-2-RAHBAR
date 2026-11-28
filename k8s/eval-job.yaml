@@ -1,0 +1,84 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rahbar-eval
+  namespace: rahbar
+  labels:
+    app: eval
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: eval
+    spec:
+      serviceAccountName: rahbar-api
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: eval
+          image: rahbar-eval:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - |
+              python /app/eval/run_part_b.py \
+                --api "${TARGET_API_URL}" \
+                --ollama-url "${OLLAMA_URL}" \
+                --embed-model "${EMBED_MODEL}" \
+                --judge-model "${LLM_MODEL}" \
+                --label "${EVAL_LABEL}" \
+                --no-stochasticity && \
+              if [ -f /app/eval/results/latest_baseline.json ] && [ "${EVAL_LABEL}" = "candidate" ]; then
+                python /app/eval/release_gate.py \
+                  --baseline /app/eval/results/latest_baseline.json \
+                  --candidate /app/eval/results/latest_candidate.json \
+                  --config /config/gate_thresholds.yaml
+              else
+                python /app/eval/release_gate.py \
+                  --baseline /app/eval/results/latest_${EVAL_LABEL}.json \
+                  --candidate /app/eval/results/latest_${EVAL_LABEL}.json \
+                  --config /config/gate_thresholds.yaml
+              fi
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+          env:
+            - name: TARGET_API_URL
+              value: "http://api:8000"
+            - name: EVAL_LABEL
+              value: "baseline"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+              ephemeral-storage: 64Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+              ephemeral-storage: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: results-vol
+              mountPath: /app/eval/results
+            - name: gate-config
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: results-vol
+          persistentVolumeClaim:
+            claimName: rahbar-results-pvc
+        - name: gate-config
+          configMap:
+            name: release-gate-config

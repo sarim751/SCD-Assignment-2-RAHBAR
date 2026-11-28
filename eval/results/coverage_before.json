@@ -1,0 +1,168 @@
+{
+  "timestamp": "2026-11-28T12:08:58Z",
+  "label": "before",
+  "golden_file": "eval/golden.jsonl",
+  "golden_count": 28,
+  "sim_threshold": 0.7,
+  "min_coverage_pct": 85.0,
+  "total_queries": 42,
+  "covered_queries": 25,
+  "uncovered_queries": 17,
+  "coverage_percentage": 59.52,
+  "uncovered_by_topic": {
+    "ai_policy": [
+      "Is unauthorized use of ChatGPT considered academic dishonesty in the Student Handbook?"
+    ],
+    "alumni_career": [
+      "How do alumni order official sealed transcripts via international courier?",
+      "How can graduates register for the FAST alumni network portal?",
+      "What is the fee for degree verification and attestation for alumni?",
+      "Does the alumni office issue duplicate degree certificates for lost diplomas?"
+    ],
+    "cafeteria_dining": [
+      "Does the campus canteen offer vegetarian or gluten-free meal options?",
+      "How can students submit a hygiene complaint about the campus food court?",
+      "Where can students buy coffee and snacks after 6 PM on campus?"
+    ],
+    "campus_it_wifi": [
+      "How do students configure eduroam Wi-Fi on Linux and macOS laptops?",
+      "Where do I reset my student portal and university email password?"
+    ],
+    "exams": [
+      "Are smartwatches and mobile phones banned during semester examinations?"
+    ],
+    "fees": [
+      "What is the refund percentage if I drop out in the first 7 days?"
+    ],
+    "scholarship": [
+      "What is the deadline and minimum CGPA to renew need-based financial aid?"
+    ],
+    "sports_facilities": [
+      "What are the opening hours of the campus gymnasium and fitness center?",
+      "How can students book the indoor badminton and basketball courts?",
+      "Is there a monthly membership fee for using the university gym?",
+      "How do students register for inter-university cricket trials?"
+    ]
+  },
+  "uncovered_list": [
+    {
+      "id": "lq12",
+      "topic": "fees",
+      "query": "What is the refund percentage if I drop out in the first 7 days?",
+      "max_similarity": 0.6826,
+      "closest_golden": "What is the tuition fee refund policy when a student withdraws early in the semester?"
+    },
+    {
+      "id": "lq14",
+      "topic": "ai_policy",
+      "query": "Is unauthorized use of ChatGPT considered academic dishonesty in the Student Handbook?",
+      "max_similarity": 0.6543,
+      "closest_golden": "What is the university's policy on Generative AI based tools in the Student Handbook?"
+    },
+    {
+      "id": "lq21",
+      "topic": "exams",
+      "query": "Are smartwatches and mobile phones banned during semester examinations?",
+      "max_similarity": 0.6515,
+      "closest_golden": "Which items are strictly prohibited inside the examination hall?"
+    },
+    {
+      "id": "lq28",
+      "topic": "scholarship",
+      "query": "What is the deadline and minimum CGPA to renew need-based financial aid?",
+      "max_similarity": 0.6639,
+      "closest_golden": "What is the deadline to submit a retake petition for a missed final exam due to a medical emergency?"
+    },
+    {
+      "id": "lq29",
+      "topic": "sports_facilities",
+      "query": "What are the opening hours of the campus gymnasium and fitness center?",
+      "max_similarity": 0.6343,
+      "closest_golden": "What is the curfew time for the on-campus boys hostel and what are the laundry charges?"
+    },
+    {
+      "id": "lq30",
+      "topic": "sports_facilities",
+      "query": "How can students book the indoor badminton and basketball courts?",
+      "max_similarity": 0.6069,
+      "closest_golden": "What documents are needed to enter the exam hall and what is the procedure if a student misses a final exam due to illness?"
+    },
+    {
+      "id": "lq31",
+      "topic": "sports_facilities",
+      "query": "Is there a monthly membership fee for using the university gym?",
+      "max_similarity": 0.6861,
+      "closest_golden": "What are the swimming pool membership fees for alumni at the Karachi campus?"
+    },
+    {
+      "id": "lq32",
+      "topic": "sports_facilities",
+      "query": "How do students register for inter-university cricket trials?",
+      "max_similarity": 0.5853,
+      "closest_golden": "How many air-conditioned buses operate on route 7 for student transport to the Islamabad campus?"
+    },
+    {
+      "id": "lq34",
+      "topic": "cafeteria_dining",
+      "query": "Does the campus canteen offer vegetarian or gluten-free meal options?",
+      "max_similarity": 0.6511,
+      "closest_golden": "What is the menu and price of biryani in the Islamabad campus cafeteria?"
+    },
+    {
+      "id": "lq35",
+      "topic": "cafeteria_dining",
+      "query": "How can students submit a hygiene complaint about the campus food court?",
+      "max_similarity": 0.5903,
+      "closest_golden": "Which items are strictly prohibited inside the examination hall?"
+    },
+    {
+      "id": "lq36",
+      "topic": "cafeteria_dining",
+      "query": "Where can students buy coffee and snacks after 6 PM on campus?",
+      "max_similarity": 0.5781,
+      "closest_golden": "What is the curfew time for the on-campus boys hostel and what are the laundry charges?"
+    },
+    {
+      "id": "lq37",
+      "topic": "alumni_career",
+      "query": "How do alumni order official sealed transcripts via international courier?",
+      "max_similarity": 0.566,
+      "closest_golden": "What documents are needed to enter the exam hall and what is the procedure if a student misses a final exam due to illness?"
+    },
+    {
+      "id": "lq38",
+      "topic": "alumni_career",
+      "query": "How can graduates register for the FAST alumni network portal?",
+      "max_similarity": 0.5937,
+      "closest_golden": "What are the swimming pool membership fees for alumni at the Karachi campus?"
+    },
+    {
+      "id": "lq39",
+      "topic": "alumni_career",
+      "query": "What is the fee for degree verification and attestation for alumni?",
+      "max_similarity": 0.6427,
+      "closest_golden": "What are the swimming pool membership fees for alumni at the Karachi campus?"
+    },
+    {
+      "id": "lq40",
+      "topic": "alumni_career",
+      "query": "Does the alumni office issue duplicate degree certificates for lost diplomas?",
+      "max_similarity": 0.5844,
+      "closest_golden": "Which courses can a student repeat according to the Prospectus 2026 academic rules?"
+    },
+    {
+      "id": "lq41",
+      "topic": "campus_it_wifi",
+      "query": "How do students configure eduroam Wi-Fi on Linux and macOS laptops?",
+      "max_similarity": 0.6595,
+      "closest_golden": "What is the Wi-Fi password for the faculty guest network in the CS building?"
+    },
+    {
+      "id": "lq42",
+      "topic": "campus_it_wifi",
+      "query": "Where do I reset my student portal and university email password?",
+      "max_similarity": 0.6387,
+      "closest_golden": "What is the Wi-Fi password for the faculty guest network in the CS building?"
+    }
+  ]
+}

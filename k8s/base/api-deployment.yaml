@@ -61,6 +61,8 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: traces-vol
+              mountPath: /traces
           lifecycle:
             preStop:
               exec:
@@ -86,3 +88,6 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: traces-vol
+          persistentVolumeClaim:
+            claimName: rahbar-traces-pvc
