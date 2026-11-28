@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-11-28T12:09:10Z",
+  "label": "after",
+  "golden_file": "eval/golden_expanded.jsonl",
+  "golden_count": 35,
+  "sim_threshold": 0.7,
+  "min_coverage_pct": 85.0,
+  "total_queries": 42,
+  "covered_queries": 38,
+  "uncovered_queries": 4,
+  "coverage_percentage": 90.48,
+  "uncovered_by_topic": {
+    "ai_policy": [
+      "Is unauthorized use of ChatGPT considered academic dishonesty in the Student Handbook?"
+    ],
+    "exams": [
+      "Are smartwatches and mobile phones banned during semester examinations?"
+    ],
+    "fees": [
+      "What is the refund percentage if I drop out in the first 7 days?"
+    ],
+    "scholarship": [
+      "What is the deadline and minimum CGPA to renew need-based financial aid?"
+    ]
+  },
+  "uncovered_list": [
+    {
+      "id": "lq12",
+      "topic": "fees",
+      "query": "What is the refund percentage if I drop out in the first 7 days?",
+      "max_similarity": 0.6826,
+      "closest_golden": "What is the tuition fee refund policy when a student withdraws early in the semester?"
+    },
+    {
+      "id": "lq14",
+      "topic": "ai_policy",
+      "query": "Is unauthorized use of ChatGPT considered academic dishonesty in the Student Handbook?",
+      "max_similarity": 0.6543,
+      "closest_golden": "What is the university's policy on Generative AI based tools in the Student Handbook?"
+    },
+    {
+      "id": "lq21",
+      "topic": "exams",
+      "query": "Are smartwatches and mobile phones banned during semester examinations?",
+      "max_similarity": 0.6515,
+      "closest_golden": "Which items are strictly prohibited inside the examination hall?"
+    },
+    {
+      "id": "lq28",
+      "topic": "scholarship",
+      "query": "What is the deadline and minimum CGPA to renew need-based financial aid?",
+      "max_similarity": 0.6639,
+      "closest_golden": "What is the deadline to submit a retake petition for a missed final exam due to a medical emergency?"
+    }
+  ]
+}
