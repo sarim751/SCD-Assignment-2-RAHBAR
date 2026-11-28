@@ -30,7 +30,9 @@ spec:
                 name: rahbar-config
           env:
             - name: CORPUS_DIR
-              value: "/corpus"
+              value: "/data/batch_a"
+            - name: DATA_DIR
+              value: "/data"
           resources:
             requests:
               cpu: 200m
@@ -47,12 +49,11 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-            - name: corpus-vol
-              mountPath: /corpus
+            - name: data-vol
+              mountPath: /data
       volumes:
         - name: tmp
           emptyDir: {}
-        - name: corpus-vol
-          hostPath:
-            path: /corpus
-            type: Directory
+        - name: data-vol
+          persistentVolumeClaim:
+            claimName: rahbar-data-pvc

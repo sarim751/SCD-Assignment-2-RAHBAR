@@ -11,6 +11,7 @@ data:
   CACHE_THRESHOLD: "0.88"
   TEMPERATURE: "0.2"
   EMBED_MODEL: "nomic-embed-text"
+  EMBED_VERSION: "latest"
   LLM_PROVIDER: "ollama-host"
   LLM_MODEL: "qwen2.5:0.5b"
   CHROMA_HOST: "chroma"
@@ -21,3 +22,18 @@ data:
   OLLAMA_URL: "http://host.minikube.internal:11434"
   LOG_LEVEL: "INFO"
   RETRIEVER: "chroma"
+  DATA_DIR: "/data"
+  TRACES_FILE: "/traces/traces.jsonl"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: release-gate-config
+  namespace: rahbar
+data:
+  gate_thresholds.yaml: |
+    max_recall5_drop: 0.02
+    min_faithfulness: 0.70
+    max_p95_latency_ms: 15000.0
+    max_abstention_drop: 0.0
+    min_citation_validity: 0.90
