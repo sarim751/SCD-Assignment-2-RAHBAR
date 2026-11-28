@@ -110,6 +110,8 @@ class ChromaRetriever:
                     section=str(meta.get("section", "General")),
                     page=meta.get("page"),
                     score=score,
+                    document_id=str(meta.get("document_id") or meta.get("source", "unknown")),
+                    document_version=str(meta.get("document_version") or meta.get("doc_version", "unknown")),
                 )
             )
 

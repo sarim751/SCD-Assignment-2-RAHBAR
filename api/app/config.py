@@ -21,11 +21,15 @@ class Settings:
 
     # Embedding model pin
     embed_model: str = "nomic-embed-text"
+    embed_version: str = "latest"
 
     # Chroma Vector store
     chroma_host: str = "chroma"
     chroma_port: int = 8000
     collection: str = "rahbar"
+
+    # Observability & Tracing
+    traces_file: str = "traces/traces.jsonl"
 
     # Redis Semantic Cache
     redis_host: str = "redis"
@@ -49,9 +53,11 @@ def get_settings() -> Settings:
         retriever=os.environ.get("RETRIEVER", "stub"),
         llm_provider=os.environ.get("LLM_PROVIDER", "stub"),
         embed_model=os.environ.get("EMBED_MODEL", "nomic-embed-text"),
+        embed_version=os.environ.get("EMBED_VERSION", "latest"),
         chroma_host=os.environ.get("CHROMA_HOST", "chroma"),
         chroma_port=_int("CHROMA_PORT", 8000),
         collection=os.environ.get("CHROMA_COLLECTION", "rahbar"),
+        traces_file=os.environ.get("TRACES_FILE", "traces/traces.jsonl"),
         redis_host=os.environ.get("REDIS_HOST", "redis"),
         redis_port=_int("REDIS_PORT", 6379),
         cache_threshold=_float("CACHE_THRESHOLD", 0.88),

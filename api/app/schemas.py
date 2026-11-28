@@ -26,6 +26,8 @@ class Passage(BaseModel):
     section: str
     page: int | None = None
     score: float = Field(description="Similarity, higher is closer (1 - cosine distance).")
+    document_id: str = ""
+    document_version: str = ""
 
 
 class Citation(BaseModel):
@@ -52,6 +54,7 @@ class RetrievedRef(BaseModel):
     section: str
     page: int | None = None
     score: float
+    text: str = ""
 
 
 class AskResponse(BaseModel):
